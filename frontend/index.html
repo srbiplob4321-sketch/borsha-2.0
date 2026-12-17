@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BORSHA 2.0</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <h1>বর্ষা</h1>
+      </div>
+      <div class="emotion-badge" id="emotionBadge">😐 স্বাভাবিক</div>
+    </header>
+
+    <main id="tab-home" class="tab-content active">
+      <div class="wave-stage" id="waveStage"></div>
+      <p class="status-text" id="statusText">কথা বলতে ট্যাপ করুন</p>
+      <div class="transcript-box" id="transcriptBox"></div>
+
+      <div class="quick-actions">
+        <input type="text" id="textInput" placeholder="বর্ষাকে কিছু লিখুন..." />
+        <button id="sendBtn" class="icon-btn">পাঠান</button>
+      </div>
+    </main>
+
+    <main id="tab-memory" class="tab-content">
+      <h2>স্থায়ী মেমোরি</h2>
+      <div class="form-row">
+        <input type="text" id="memKey" placeholder="বিষয় (যেমন: পছন্দের রং)" />
+        <input type="text" id="memVal" placeholder="তথ্য (যেমন: নীল)" />
+        <button id="addMemBtn" class="primary-btn">সেভ</button>
+      </div>
+      <ul id="memoryList" class="card-list"></ul>
+    </main>
+
+    <main id="tab-reminder" class="tab-content">
+      <h2>দৈনন্দিন রুটিন ও রিমাইন্ডার</h2>
+      <div class="form-row column">
+        <input type="text" id="remTitle" placeholder="কাজের নাম (যেমন: দুপুরের খাবার)" />
+        <input type="time" id="remTime" />
+        <button id="addRemBtn" class="primary-btn">রিমাইন্ডার যোগ করুন</button>
+      </div>
+      <ul id="reminderList" class="card-list"></ul>
+    </main>
+
+    <main id="tab-settings" class="tab-content">
+      <h2>সেটিংস ও সংযোগ</h2>
+      <label>Backend Server URL
+        <input type="url" id="serverUrlInput" placeholder="https://your-borsha-server.onrender.com" />
+      </label>
+      <label>ভয়েসের গতি (<span id="rateLabel">+0%</span>)
+        <input type="range" id="rateSlider" min="-30" max="40" value="0" />
+      </label>
+      <label>ভলিউম (<span id="volLabel">100%</span>)
+        <input type="range" id="volSlider" min="0" max="100" value="100" />
+      </label>
+      <button id="saveSettingsBtn" class="primary-btn">সেটিংস সেভ করুন</button>
+      <button id="openWaBtn" class="secondary-btn">WhatsApp খুলুন</button>
+      <button id="clearHistoryBtn" class="danger-btn">চ্যাট হিস্ট্রি মুছুন</button>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-tab="home" class="active">বর্ষা</button>
+      <button data-tab="memory">মেমোরি</button>
+      <button data-tab="reminder">রুটিন</button>
+      <button data-tab="settings">সেটিংস</button>
+    </nav>
+  </div>
+
+  <div id="floatingWidget" class="floating-widget" title="বর্ষা">বর্ষা</div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
+
